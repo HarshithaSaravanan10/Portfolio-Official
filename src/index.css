@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Dancing+Script:wght@400..700&family=Outfit:wght@400;500;700&display=swap');
+
+:root {
+  --bg-color: #fcfaf8;
+  --text-primary: #121d24;
+  --text-secondary: #3d4b53;
+  --accent-blue: #2c5282;
+  /* Richer blue */
+  --accent-peach: #e3b5a4;
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --border-color: rgba(44, 82, 130, 0.15);
+  --nav-bg: rgba(252, 250, 248, 0.85);
+}
+
+.dark {
+  --bg-color: #0a0a0a;
+  --text-primary: #f1f5f9;
+  /* Near white for dark mode */
+  --text-secondary: #94a3b8;
+  --accent-blue: #63b3ed;
+  /* Brighter blue for dark mode visibility */
+  --accent-peach: #fbd38d;
+  --card-bg: rgba(20, 20, 20, 0.7);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --nav-bg: rgba(10, 10, 10, 0.85);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent-blue);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--accent-blue);
+  }
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.theme-transition {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.watercolor-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--accent-blue), var(--accent-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.9;
+}
+
+.watercolor-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.15;
+}
+
+/* Paper texture effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  z-index: 50;
+}
+
+canvas {
+  touch-action: none;
+}
